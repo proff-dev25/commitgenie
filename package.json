@@ -1,0 +1,51 @@
+{
+  "name": "commitgenie",
+  "version": "0.1.0",
+  "description": "Context-aware Conventional Commits CLI — staged-diff analysis with optional local LLM (Ollama)",
+  "type": "module",
+  "license": "MIT",
+  "author": "Anik Paul <tanmoyanik22@gmail.com>",
+  "bin": {
+    "commitgenie": "./dist/cli.js",
+    "cg": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build",
+    "ui:install": "npm install --prefix ui",
+    "ui:build": "npm run build --prefix ui",
+    "ui:dev": "npm run build && npx concurrently -k -n api,vite -c green,cyan \"tsx src/cli.ts ui --no-open\" \"npm run dev --prefix ui\"",
+    "ui": "npm run build && npm run ui:build && node dist/cli.js ui"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "git",
+    "commit",
+    "conventional-commits",
+    "cli",
+    "ollama",
+    "prepare-commit-msg"
+  ],
+  "dependencies": {
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

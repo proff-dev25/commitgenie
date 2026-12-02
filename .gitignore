@@ -1,0 +1,11 @@
+node_modules/
+dist/
+ui/node_modules/
+ui/dist/
+coverage/
+.DS_Store
+*.log
+.env
+.vite/
+Anik-paul-FlowCV-Resume*.pdf
+anik-paul-resume.pdf

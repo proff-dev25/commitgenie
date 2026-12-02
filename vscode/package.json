@@ -1,0 +1,37 @@
+{
+  "name": "commitgenie",
+  "displayName": "CommitGenie",
+  "description": "Suggest Conventional Commits from the staged git diff (uses local CommitGenie CLI).",
+  "version": "0.1.0",
+  "publisher": "anik-paul",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["SCM Providers", "Other"],
+  "activationEvents": ["onCommand:commitgenie.suggest", "onCommand:commitgenie.ui"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commitgenie.suggest",
+        "title": "CommitGenie: Suggest commit message"
+      },
+      {
+        "command": "commitgenie.ui",
+        "title": "CommitGenie: Open UI for this workspace"
+      },
+      {
+        "command": "commitgenie.lint",
+        "title": "CommitGenie: Lint staged suggestion"
+      }
+    ],
+    "configuration": {
+      "title": "CommitGenie",
+      "properties": {
+        "commitgenie.cliPath": {
+          "type": "string",
+          "default": "commitgenie",
+          "description": "CLI binary on PATH, or absolute path to dist/cli.js via node"
+        }
+      }
+    }
+  }
+}

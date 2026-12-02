@@ -1,0 +1,40 @@
+# Copy to any project root as `.commitgenie.toml`
+
+llm = "off"                    # "off" | "ollama"
+ollama_host = "http://127.0.0.1:11434"
+ollama_model = "llama3.2"
+max_subject = 72
+include_body = true
+include_breaking = true
+
+# Monorepo scope roots (packages/foo → scope "foo")
+monorepo_roots =
+  - "packages"
+  - "apps"
+  - "services"
+  - "libs"
+
+# Team rules (enforced by lint / check / commit)
+require_scope = false
+require_ticket = false
+# Defaults ban only WIP markers (wip/tmp/temp). Uncomment to harden further:
+banned_subjects =
+  - "wip"
+  - "tmp"
+  - "temp"
+#   - "update"
+#   - "fix"
+#   - "changes"
+# allowed_types =
+#   - "feat"
+#   - "fix"
+#   - "docs"
+#   - "chore"
+# subject_pattern = "^[a-z].*"
+
+exclude_globs =
+  - "**/package-lock.json"
+  - "**/yarn.lock"
+  - "**/pnpm-lock.yaml"
+  - "**/*.min.js"
+  - "**/*.map"
