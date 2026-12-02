@@ -392,6 +392,14 @@ export function WorkspacePage() {
       {error && <pre className="error-box">{error}</pre>}
       {toast && <p className="toast">{toast}</p>}
 
+      {status && status.dirtyCount === 0 && (
+        <p className="toast ok-hint" role="status">
+          Repo open: <code>{status.cwd || status.root}</code> — working tree is clean (nothing to
+          stage). Edit a file in that project (or open a dirty repo), then Refresh — Pending will list
+          changes.
+        </p>
+      )}
+
       <div className="layout-3">
         <section className="panel">
           <div className="panel-head">
@@ -401,7 +409,11 @@ export function WorkspacePage() {
           <div className="panel-body">
             <p className="section-label">Staged ({status?.staged.length ?? 0})</p>
             {!status?.staged.length && (
-              <p className="empty">Nothing staged. Stage from Pending, then Suggest.</p>
+              <p className="empty">
+                {status && status.dirtyCount === 0
+                  ? 'Working tree clean — no staged files yet.'
+                  : 'Nothing staged. Stage from Pending, then Suggest.'}
+              </p>
             )}
             {status?.staged.map((f) => (
               <button
@@ -444,7 +456,13 @@ export function WorkspacePage() {
             )}
 
             <p className="section-label">Pending ({pending.length})</p>
-            {!pending.length && <p className="empty">No unstaged or untracked files.</p>}
+            {!pending.length && (
+              <p className="empty">
+                {status && status.dirtyCount === 0
+                  ? 'No local changes in this repo. Make an edit, then it appears here.'
+                  : 'No unstaged or untracked files.'}
+              </p>
+            )}
             {pending.map((f) => (
               <button
                 key={`p-${f.path}`}
